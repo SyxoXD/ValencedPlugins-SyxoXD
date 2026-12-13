@@ -7,7 +7,6 @@ import { getModules, lookupModule } from '@valenced/modules/finders'
 import { withName, withProps } from '@valenced/modules/finders/filters'
 import { instead } from '@valenced/patcher'
 import { useEffect, useMemo, useState } from 'react'
-import type { ComponentType } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 type RecordLike = Record<string, any>
@@ -296,7 +295,7 @@ function ProfileSheet({ userId, isSelf }: { userId: string; isSelf: boolean }) {
 }
 
 function openProfileSheet(userId: string, isSelf: boolean) {
-  const SheetComponent = ProfileSheet as unknown as ComponentType<{ userId: string; isSelf: boolean }>
+  const SheetComponent = (props: { userId: string; isSelf: boolean }) => <ProfileSheet {...props} />
   ActionSheetActionCreators.openLazy(Promise.resolve({ default: SheetComponent }), SHEET_KEY, { userId, isSelf }, 'stack')
 }
 
