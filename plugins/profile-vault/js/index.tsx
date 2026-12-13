@@ -7,6 +7,7 @@ import { getModules, lookupModule } from '@valenced/modules/finders'
 import { withName, withProps } from '@valenced/modules/finders/filters'
 import { instead } from '@valenced/patcher'
 import { useEffect, useMemo, useState } from 'react'
+import type { ComponentType } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 type RecordLike = Record<string, any>
@@ -93,7 +94,7 @@ function currentUserId(): string {
 }
 function getHttp(): HttpModule | undefined {
   try {
-    return lookupModule(withProps<HttpModule>('HTTP', 'get'))[0]
+    return lookupModule(withProps<HttpModule>('HTTP'))[0]
   } catch {
     return undefined
   }
@@ -295,7 +296,8 @@ function ProfileSheet({ userId, isSelf }: { userId: string; isSelf: boolean }) {
 }
 
 function openProfileSheet(userId: string, isSelf: boolean) {
-  ActionSheetActionCreators.openLazy(Promise.resolve({ default: ProfileSheet }), SHEET_KEY, { userId, isSelf }, 'stack')
+  const SheetComponent = ProfileSheet as unknown as ComponentType<{ userId: string; isSelf: boolean }>
+  ActionSheetActionCreators.openLazy(Promise.resolve({ default: SheetComponent }), SHEET_KEY, { userId, isSelf }, 'stack')
 }
 
 export default plugin<{ jsonStorage: VaultStorage }>({
