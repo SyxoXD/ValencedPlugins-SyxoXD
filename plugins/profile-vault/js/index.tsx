@@ -309,8 +309,9 @@ export default plugin<{ jsonStorage: VaultStorage }>({
     }
     cleanup(getModules(withName('UserProfileContactButtons'), module => {
       if (!('default' in module) || typeof module.default !== 'function') return
-      cleanup(instead(module, 'default', (args, original) => {
-        const rendered = Reflect.apply(original, module, args)
+      const target = module as { default: (...args: any[]) => any }
+      cleanup(instead(target, 'default', (args, original) => {
+        const rendered = Reflect.apply(original, target, args)
         const id = userIdFromProps(args[0])
         if (!id) return rendered
         const isSelf = id === currentUserId()
