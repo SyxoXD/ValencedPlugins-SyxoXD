@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "com.syxo.profile-vault",
+  "name": "Profile Vault",
+  "description": "Select public profile fields to copy as text or JSON, and save a local backup of your own profile for manual restoration.",
+  "author": "SyxoXD (https://github.com/SyxoXD \"GitHub\")",
+  "version": "1.0.1",
+  "dependencies": {
+    "valenced.api": {"version": ">=1 <2"},
+    "discord": {"version": "*"}
+  },
+  "dist": {"script": "index.js"}
+}
