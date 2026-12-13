@@ -1,0 +1,9 @@
+node_modules/
+**/build/
+bun.lockb
+pool/
+index.json
+.DS_Store
+.idea/
+.vscode/
+*.iml
