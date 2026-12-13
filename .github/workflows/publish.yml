@@ -1,0 +1,57 @@
+name: Build and publish Valenced plugin repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-plugin-repository
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: bun install
+      - name: Type-check plugin
+        run: bun run lint:types
+      - name: Build plugin bundles
+        run: bun run build
+      - name: Package installable plugin ZIPs
+        run: node scripts/package-js-plugins.mjs
+      - name: Generate repository index
+        env:
+          BASE_URL: https://syxoxd.github.io/ValencedPlugins-SyxoXD/pool
+        run: |
+          set -euo pipefail
+          mkdir -p build/site/pool
+          cp build/dist/*.zip build/site/pool/
+          bun run generate-index --dist build/dist --base-url "$BASE_URL" --out build/site/index.json
+          touch build/site/.nojekyll
+      - name: Upload built plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: valenced-plugin-zips
+          path: build/dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish repository index to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: build/site
+          force_orphan: true
