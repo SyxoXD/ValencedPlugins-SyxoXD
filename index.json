@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "SyxoXD's Valenced Plugin Hub",
+  "description": "A curated collection of lightweight Valenced plugins by SyxoXD.",
+  "plugins": {
+    "com.syxo.profile-vault": {
+      "name": "Profile Vault",
+      "description": "Select public profile fields to copy as text or JSON, and save a local backup of your own profile for manual restoration.",
+      "author": "SyxoXD (https://github.com/SyxoXD \"GitHub\")",
+      "channels": {
+        "latest": "1.0.1"
+      },
+      "versions": {
+        "1.0.1": {
+          "url": "https://syxoxd.github.io/ValencedPlugins-SyxoXD/pool/com.syxo.profile-vault@1.0.1.zip",
+          "sha256": "cbb073945c46069e33990eec861c1e094f7eadab60dd1bbe2fd3e11d4208e1a6",
+          "size": 4676,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    }
+  }
+}
